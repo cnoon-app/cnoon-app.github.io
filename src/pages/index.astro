@@ -1,0 +1,121 @@
+---
+const shots = [
+  ['01-editor', 'A note in the editor, with the markdown syntax dimmed.'],
+  ['02-sidebar', 'The vault sidebar, with folders, notes, and tags.'],
+  ['03-garden', 'A short note with headings, a list, and a tag.'],
+  ['04-search', 'A search across every note in the vault.'],
+  ['05-settings', 'Settings, with the highlighting themes.'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>cnoon, a Markdown Editor for iPhone, iPad, and Mac</title>
+    <meta name="description" content="cnoon is a markdown editor for iPhone, iPad, and Mac that edits a plain folder of notes, and Obsidian can open the same folder." />
+    <link rel="icon" href="/icon.png" />
+  </head>
+  <body>
+    <header>
+      <img class="icon" src="/icon.png" alt="The cnoon app icon." width="96" height="96" />
+      <h1>cnoon</h1>
+      <p class="tagline">Markdown notes in a plain folder.</p>
+      <p class="platforms">For iPhone, iPad, and Mac.</p>
+    </header>
+
+    <section class="shots" aria-label="Screenshots">
+      {shots.map(([name, alt]) => (
+        <picture>
+          <source srcset={`/screenshots/dark/${name}.jpg`} media="(prefers-color-scheme: dark)" />
+          <img src={`/screenshots/light/${name}.jpg`} alt={alt} width="600" height="1304" loading="lazy" />
+        </picture>
+      ))}
+    </section>
+
+    <main>
+      <section>
+        <h2>Your Notes Stay Plain Files</h2>
+        <p>A vault is a plain folder of markdown files. cnoon keeps nothing of its own inside the folder, and follows Obsidian's conventions for wikilinks, tags, frontmatter, and the trash. Obsidian can open the same folder.</p>
+      </section>
+
+      <section>
+        <h2>Sync with iCloud Drive</h2>
+        <p>iCloud Drive moves the files between your devices. Before cnoon overwrites a note, cnoon stores the old text in Version History, outside the vault. When two devices change the same note, cnoon leaves both versions alone and lets you keep one or merge them change by change.</p>
+      </section>
+
+      <section>
+        <h2>Write in Markdown</h2>
+        <p>The editor highlights markdown as you type and dims the syntax. Links follow Obsidian's rules, and a rename rewrites the links that point to the note. Return continues bullets, tasks, and numbered lists.</p>
+      </section>
+
+      <section>
+        <h2>Make It Yours</h2>
+        <p>Choose a highlighting theme, an accent color, a font, a text size, and a block cursor. Appearance follows the system, or stays light, dark, or black for OLED screens.</p>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p>cnoon has no account, no server, no analytics, and no tracking. The app makes no network connections of its own. Your notes stay in the folder you choose, and iCloud Drive syncs that folder when you keep the vault there.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by <a href="https://lambdalatitudinarians.org">lambdalatitudinarians.org</a>.</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #faf8f5;
+    --text: #1d1b19;
+    --muted: #6b655e;
+    --accent: #7a2f6b;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141312;
+      --text: #ece8e3;
+      --muted: #a39b92;
+      --accent: #d79bd0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  a { color: var(--accent); }
+  header { text-align: center; padding: 4rem 1.5rem 2rem; }
+  .icon { border-radius: 22%; }
+  h1 { font-size: 2.6rem; margin: 0.75rem 0 0.25rem; letter-spacing: -0.02em; }
+  .tagline { font-size: 1.3rem; margin: 0; }
+  .platforms { color: var(--muted); margin: 0.25rem 0 0; }
+  .shots {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 1rem 1.5rem 1.5rem;
+  }
+  .shots picture { flex: 0 0 auto; scroll-snap-align: center; }
+  .shots img {
+    display: block;
+    width: 260px;
+    height: auto;
+    border-radius: 28px;
+    box-shadow: 0 4px 24px rgb(0 0 0 / 0.15);
+  }
+  @media (min-width: 1200px) {
+    .shots { justify-content: safe center; }
+  }
+  main { max-width: 40rem; margin: 0 auto; padding: 1rem 1.5rem 2rem; }
+  h2 { font-size: 1.35rem; margin: 2rem 0 0.5rem; }
+  p { margin: 0 0 0.75rem; }
+  footer { text-align: center; color: var(--muted); padding: 2rem 1.5rem 3rem; font-size: 0.9rem; }
+</style>
